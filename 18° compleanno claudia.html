@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b32">
+<title>Claudia • 18 anni</title>
+<style>
+:root{--pink:#e5eee9;--rose:#315f50;--deep:#183b32;--gold:#aeb9b5;--cream:#fbfcfa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.9) 0 8%,transparent 25%),radial-gradient(ellipse at 90% 15%,rgba(132,166,151,.22) 0 9%,transparent 28%),radial-gradient(ellipse at 8% 90%,rgba(132,166,151,.18) 0 10%,transparent 28%),radial-gradient(ellipse at 50% 15%,#f8fbf8 0%,#dce9e1 48%,#b6cfc1 100%);color:var(--deep);font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;text-align:center;overflow-x:hidden}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:28px 18px;position:relative}
+.screen.active{display:flex;animation:screenReveal 1.05s cubic-bezier(.2,.75,.2,1) both}
+.panel{width:min(100%,430px);padding:30px 23px;background:linear-gradient(145deg,rgba(255,251,247,.94),rgba(255,244,238,.82));border:1px solid #aeb9b5;border-radius:3px;box-shadow:0 18px 55px #173b3222;position:relative;outline:1px solid #aeb9b5;outline-offset:6px}.panel:before,.panel:after{content:'✧';position:absolute;color:#aeb9b5;font-size:1rem}.panel:before{top:9px;left:12px}.panel:after{bottom:9px;right:12px}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;color:#58766a}
+h1{font-size:clamp(3.1rem,13vw,5.3rem);font-weight:400;color:var(--gold);margin:10px 0 0;line-height:1}
+.script{font-family:'URW Chancery L','Brush Script MT','Segoe Script',cursive;font-style:italic;font-weight:400;font-size:clamp(2.7rem,11vw,4.2rem);color:#527b69;margin:8px 0;text-shadow:0 1px 0 #fff}
+h2{font-weight:400;font-size:1.8rem;margin:12px 0}
+p{line-height:1.7}
+button{font:inherit;cursor:pointer;border:1px solid #aeb9b5;border-radius:2px;padding:13px 20px;background:linear-gradient(135deg,#456f5d,#234b3e);color:white;letter-spacing:.08em;margin:7px;transition:transform .3s,filter .3s,box-shadow .3s;box-shadow:0 5px 13px #173b3222}
+button:hover{transform:translateY(-2px);filter:brightness(1.03)}
+button.secondary{background:transparent;color:var(--deep)}
+.heart{color:var(--gold);font-size:1.2rem;margin:10px}
+.envelope-wrap{width:min(82vw,320px);height:220px;position:relative;margin:28px auto 18px;cursor:pointer;perspective:1000px;filter:drop-shadow(0 12px 12px #8b55551c)}
+.envelope{position:absolute;inset:35px 0 0;background:#315f50;box-shadow:0 14px 25px #173b3222;border-radius:4px;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49%,#244b3e 50%) left/50% 100% no-repeat,linear-gradient(220deg,transparent 49%,#3b6a58 50%) right/50% 100% no-repeat}
+.flap{position:absolute;left:0;right:0;top:0;height:125px;background:linear-gradient(135deg,#527d6b,#315f50);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s cubic-bezier(.65,0,.35,1);z-index:3;border-top:1px solid #aeb9b5}
+.seal{position:absolute;z-index:4;top:88px;left:calc(50% - 23px);width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#dce2df,#899995);color:#ffffff;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 3px 8px #70452244;transition:opacity .4s}
+.letter{position:absolute;z-index:2;left:8%;width:84%;height:160px;bottom:12px;background:linear-gradient(#fffaf5,#f8eee6);border:1px solid #aeb9b5;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;transform:translateY(25px);transition:transform 1s cubic-bezier(.22,.8,.25,1),opacity .45s ease,box-shadow 1s}
+.open .flap{transform:rotateX(180deg);z-index:1}.open .seal{opacity:0}.open .letter{opacity:1;transform:translateY(-100px)}
+.glitter{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.sparkle{position:absolute;top:-30px;color:#fff;text-shadow:0 0 5px #fff,0 0 12px #eef5f2,0 0 22px #c9d8d2,0 0 34px #aebfba;opacity:1;animation:fall linear forwards;line-height:1;font-weight:700;filter:drop-shadow(0 0 5px #fff)}
+.details{display:grid;gap:16px;margin:25px 0}.detail{border-bottom:1px solid #b9c9c1;padding-bottom:12px}
+.venue{width:100%;height:170px;border:1px solid #aeb9b5;display:grid;place-items:center;background:linear-gradient(135deg,#dce8e1,#f5f8f5);margin:18px 0;font-style:italic}
+input{font:inherit;padding:12px;border:1px solid #aeb9b5;border-radius:8px;background:#fbfcfa;width:100%;margin:7px 0;color:var(--deep)}
+.small{font-size:.85rem;opacity:.8}
+@keyframes screenReveal{0%{opacity:0;transform:translateY(22px) scale(.985);filter:blur(3px)}65%{filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(620deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div class="glitter" id="glitter"></div>
+
+<section class="screen active" id="cover"><div class="panel">
+<div class="kicker">Un giorno speciale</div><h1>18</h1><div class="kicker">anni di</div><div class="script">Claudia</div><div class="heart">♡ ───── ♡ ───── ♡</div>
+<p>Un nuovo capitolo sta per iniziare…</p>
+<div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Apri la busta"><div class="envelope"><div class="letter"><span class="kicker">Sei invitato</span><span class="script" style="font-size:2rem">al mio 18°</span><span>♡</span></div><div class="flap"></div><div class="seal">♡</div></div></div>
+<p class="small">Tocca la busta per aprire il tuo invito</p>
+<button id="openBtn">Apri l'invito ✨</button>
+</div></section>
+<section class="screen" id="invite"><div class="panel">
+<div class="kicker">Con gioia ti invito al mio</div><h2>18° Compleanno</h2><div class="script">Claudia</div><div class="heart">♡</div>
+<div class="details"><div class="detail">📅 <strong>Sabato 30 gennaio 2027</strong></div><div class="detail">📍 <strong>Tenuta Astroni</strong></div><div class="detail">◷ <strong>Ore 20:00</strong></div></div>
+<p>Sarà una serata speciale e mi farebbe felice festeggiarla insieme a te.</p><p class="kicker" style="line-height:1.8;margin-top:20px">Ti chiedo gentilmente di confermare la tua presenza entro il <strong>15 gennaio 2027</strong>.</p>
+<button id="rsvpBtn">Partecipazione</button><button class="secondary" id="venueBtn">Location ↗</button>
+</div></section>
+<section class="screen" id="rsvp"><div class="panel">
+<div class="kicker">Conferma la presenza</div><h2>Ci sarai?</h2>
+<p>Ti chiedo gentilmente di confermare la tua presenza entro il <strong>15 gennaio 2027</strong>.</p>
+<label for="guest">Il tuo nome</label><input id="guest" placeholder="Scrivi il tuo nome" autocomplete="name">
+<div><button id="yesBtn">♡ Sarò presente</button><button class="secondary" id="noBtn">Non potrò partecipare</button></div>
+<p id="rsvpMessage" aria-live="polite"></p>
+<button class="secondary" id="backInvite2">Torna all'invito</button>
+</div></section>
+<section class="screen" id="thanks"><div class="panel">
+<div class="kicker">Grazie di cuore</div><div class="script">Claudia</div><div class="heart">♡</div><h2>Non vedo l'ora di festeggiare con voi!</h2>
+<p>Grazie per essere parte di questo giorno speciale.</p><button id="homeBtn">Rivedi l'invito</button>
+</div></section>
+<script>
+const screens=['cover','invite','rsvp','thanks'];
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id!=='cover')glitter(28)}
+function glitter(n=30){const box=document.getElementById('glitter');const symbols=['✦','✧','✧','✦','⋆'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='sparkle';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+'%';p.style.fontSize=(13+Math.random()*13)+'px';p.style.animationDuration=(5+Math.random()*5)+'s';p.style.animationDelay=(Math.random()*1.5)+'s';p.style.transform='rotate('+Math.random()*360+'deg)';box.appendChild(p);setTimeout(()=>p.remove(),10500)}}
+const wrap=document.getElementById('envelopeWrap');
+function openEnvelope(){if(!wrap.classList.contains('open')){wrap.classList.add('open');glitter(58);setTimeout(()=>show('invite'),1000)}}
+document.getElementById('openBtn').addEventListener('click',openEnvelope);wrap.addEventListener('click',openEnvelope);wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
+document.getElementById('venueBtn').onclick=()=>window.open('https://share.google/8Mldq8Ux6CFgOiLKc','_blank','noopener,noreferrer');document.getElementById('rsvpBtn').onclick=()=>show('rsvp');document.getElementById('backInvite2').onclick=()=>show('invite');document.getElementById('homeBtn').onclick=()=>show('cover');
+function answer(yes){
+  const name=document.getElementById('guest').value.trim();
+  const message=document.getElementById('rsvpMessage');
+  if(!name){message.textContent='Scrivi prima il tuo nome, per favore.';document.getElementById('guest').focus();return}
+  const reply=yes?'Sarò presente':'Mi dispiace, non potrò partecipare';
+  const text=`Ciao Claudia! Sono ${name}. Per il tuo 18° compleanno del 30 gennaio 2027: ${reply}.`;
+  message.textContent='Si aprirà WhatsApp per inviare la tua risposta.';
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
+}
+document.getElementById('yesBtn').onclick=()=>answer(true);document.getElementById('noBtn').onclick=()=>answer(false);
+</script>
+</body>
+</html>
